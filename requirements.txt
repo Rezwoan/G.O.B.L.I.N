@@ -1,5 +1,10 @@
-mss
-opencv-python
-pywin32
-pynput
-pillow
+adbutils==2.12.0
+av==19.1.0
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pytest==9.2.0
+# macOS only: Apple Vision OCR for loot numbers (docs/research/ocr-and-matching.md)
+pyobjc-framework-Vision==13.1; sys_platform == "darwin"
+# OCR everywhere else
+rapidocr==3.10.1; sys_platform != "darwin"
+onnxruntime==1.32.0; sys_platform != "darwin"

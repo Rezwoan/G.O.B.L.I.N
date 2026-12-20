@@ -1,0 +1,13 @@
+# third-party binaries and analysis of them stay local, never in the public repo
+reference/
+__pycache__/
+.DS_Store
+legacy/
+.venv/
+.pytest_cache/
+.claude/*
+!.claude/commands/
+captures/
+state/
+logs/
+dist/

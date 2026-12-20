@@ -1,0 +1,1107 @@
+{
+ "spells/Lightning Spell": {
+  "kind": "spells",
+  "name": "Lightning Spell",
+  "level": 13,
+  "icon": "spells_lightning_spell.png",
+  "info": [
+   "Total damage:",
+   "720",
+   "Damage Cype:",
+   "ARea SplaSH",
+   "Housing space:",
+   "Stun duration seconds:",
+   "Targets:",
+   "ANY"
+  ]
+ },
+ "spells/Healing Spell": {
+  "kind": "spells",
+  "name": "Healing Spell",
+  "level": 12,
+  "icon": "spells_healing_spell.png",
+  "info": [
+   "Total Troop Heal:",
+   "\u0417 075",
+   "Total Hero Heal:",
+   "1691",
+   "Targets:",
+   "Spell duration seconds:",
+   "12",
+   "Heal type:",
+   "ARea SpIaSH",
+   "Housing space:"
+  ]
+ },
+ "spells/Rage Spell": {
+  "kind": "spells",
+  "name": "Rage Spell",
+  "level": 7,
+  "icon": "spells_rage_spell.png",
+  "info": [
+   "Damage increase %:",
+   "190",
+   "Speed increase:",
+   "32",
+   "Targets:",
+   "Spell duration seconds:",
+   "18",
+   "Effect type:",
+   "ARea SplasH",
+   "Housing space:"
+  ]
+ },
+ "spells/Jump Spell": {
+  "kind": "spells",
+  "name": "Jump Spell",
+  "level": 5,
+  "icon": "spells_jump_spell.png",
+  "info": [
+   "Spell duration seconds:",
+   "100",
+   "Targets:",
+   "GROUNd",
+   "Effect type:",
+   "ARea SplasH",
+   "Housing space:",
+   "2"
+  ]
+ },
+ "spells/Freeze Spell": {
+  "kind": "spells",
+  "name": "Freeze Spell",
+  "level": 8,
+  "icon": "spells_freeze_spell.png",
+  "info": [
+   "Spell duration seconds:",
+   "Effect type:",
+   "ARea SplasH",
+   "Housing space:",
+   "Targets:",
+   "GROUNd & AiR"
+  ]
+ },
+ "spells/Clone Spell": {
+  "kind": "spells",
+  "name": "Clone Spell",
+  "level": 9,
+  "icon": "spells_clone_spell.png",
+  "info": [
+   "Spell duration seconds:",
+   "17.7",
+   "Clone lifetime seconds:",
+   "30",
+   "Targets:",
+   "Clone capacity:",
+   "48",
+   "Effect type:",
+   "ARea SpIaSH",
+   "Housing space:"
+  ]
+ },
+ "spells/Invisibility Spell": {
+  "kind": "spells",
+  "name": "Invisibility Spell",
+  "level": 4,
+  "icon": "spells_invisibility_spell.png",
+  "info": [
+   "Spell duration seconds:",
+   "Effect type:",
+   "ARea SplasH",
+   "Housing space:",
+   "Targets:",
+   "GROUNd & AiR"
+  ]
+ },
+ "spells/Recall Spell": {
+  "kind": "spells",
+  "name": "Recall Spell",
+  "level": 7,
+  "icon": "spells_recall_spell.png",
+  "info": [
+   "Recall capacity:",
+   "120",
+   "Targets:",
+   "GROUNd & AiR",
+   "Effect type:",
+   "ARea SplaSH",
+   "Housing space:",
+   "2"
+  ]
+ },
+ "spells/Revive Spell": {
+  "kind": "spells",
+  "name": "Revive Spell",
+  "level": 5,
+  "icon": "spells_revive_spell.png",
+  "info": [
+   "Hero Heal %:",
+   "80",
+   "Targets:",
+   "HeROeS",
+   "Housing space:",
+   "Effect type:",
+   "Single Target",
+   "Trigger radius:",
+   "8 Tiles"
+  ]
+ },
+ "spells/Totem Spell": {
+  "kind": "spells",
+  "name": "Totem Spell",
+  "level": 4,
+  "icon": "spells_totem_spell.png",
+  "info": [
+   "Stun duration seconds:",
+   "0.2",
+   "Housing space:",
+   "Hitpoints:",
+   "13 000"
+  ]
+ },
+ "spells/Poison Spell": {
+  "kind": "spells",
+  "name": "Poison Spell",
+  "level": 12,
+  "icon": "spells_poison_spell.png",
+  "info": [
+   "Max damage per second:",
+   "380",
+   "Spell duration seconds:",
+   "Damage Gype:",
+   "Attack rate decrease %:",
+   "74",
+   "Speed decrease %:",
+   "Targets:"
+  ]
+ },
+ "spells/Earthquake Spell": {
+  "kind": "spells",
+  "name": "Earthquake Spell",
+  "level": 5,
+  "icon": "spells_earthquake_spell.png",
+  "info": [
+   "Building damage %:",
+   "29",
+   "Damage Cype:",
+   "ARea SplaSH",
+   "Favorite target:",
+   "Tile radius:",
+   "Targets:",
+   "GROUNd",
+   "Housing space:"
+  ]
+ },
+ "spells/Haste Spell": {
+  "kind": "spells",
+  "name": "Haste Spell",
+  "level": 6,
+  "icon": "spells_haste_spell.png",
+  "info": [
+   "Spell duration seconds:",
+   "30",
+   "Speed increase:",
+   "Targets:",
+   "Tile radius:",
+   "Effect type:",
+   "ARea SpIaSH",
+   "Housing space:"
+  ]
+ },
+ "spells/Skeleton Spell": {
+  "kind": "spells",
+  "name": "Skeleton Spell",
+  "level": 6,
+  "icon": "spells_skeleton_spell.png",
+  "info": [
+   "Skeleton count:",
+   "17",
+   "Targets:",
+   "GROUNd",
+   "Effect type:",
+   "ARea SplasH",
+   "Housing space:"
+  ]
+ },
+ "spells/Bat Spell": {
+  "kind": "spells",
+  "name": "Bat Spell",
+  "level": 5,
+  "icon": "spells_bat_spell.png",
+  "info": [
+   "Bat count:",
+   "21",
+   "Targets:",
+   "Defenses",
+   "Effect type:",
+   "ARea SplasH",
+   "Housing space:"
+  ]
+ },
+ "spells/Overgrowth Spell": {
+  "kind": "spells",
+  "name": "Overgrowth Spell",
+  "level": 5,
+  "icon": "spells_overgrowth_spell.png",
+  "info": [
+   "Spell duration seconds:",
+   "26",
+   "Targets:",
+   "GROUNd",
+   "Effect type:",
+   "ARea SplasH",
+   "Housing space:",
+   "2"
+  ]
+ },
+ "spells/Ice Block Spell": {
+  "kind": "spells",
+  "name": "Ice Block Spell",
+  "level": 1,
+  "icon": "spells_ice_block_spell.png",
+  "info": [
+   "Spell duration seconds:",
+   "7",
+   "Effect type:",
+   "ARea SpIaSH",
+   "Housing space:",
+   "Damage taken reduction %:",
+   "86",
+   "Targets:",
+   "GROUNd & AiR"
+  ]
+ },
+ "spells/Angry Spell": {
+  "kind": "spells",
+  "name": "Angry Spell",
+  "level": 1,
+  "icon": "spells_angry_spell.png",
+  "info": [
+   "Spell duration seconds:",
+   "S",
+   "Anger duration seconds:",
+   "7",
+   "Tile radius:",
+   "Housing space:"
+  ]
+ },
+ "troops/Giant Wizard Squad": {
+  "kind": "troops",
+  "name": "Giant Wizard Squad",
+  "level": 1,
+  "icon": "troops_giant_wizard_squad.png",
+  "info": [
+   "Squad Stats",
+   "Housing space:",
+   "25",
+   "Wizard count:",
+   "Troop Stats",
+   "Giant count:",
+   "Ability level:"
+  ]
+ },
+ "troops/Wall Breaker Squad": {
+  "kind": "troops",
+  "name": "Wall Breaker Squad",
+  "level": 1,
+  "icon": "troops_wall_breaker_squad.png",
+  "info": [
+   "Squad Stats",
+   "Housing space:",
+   "8",
+   "Ability level:",
+   "O",
+   "Troop Stats",
+   "Wall Breaker count:",
+   "S"
+  ]
+ },
+ "troops/Minion Squad": {
+  "kind": "troops",
+  "name": "Minion Squad",
+  "level": 1,
+  "icon": "troops_minion_squad.png",
+  "info": [
+   "Squad Stats",
+   "Housing space:",
+   "12",
+   "Ability level:",
+   "O",
+   "Troop Stats",
+   "Minion count:",
+   "8"
+  ]
+ },
+ "troops/Archer": {
+  "kind": "troops",
+  "name": "Archer",
+  "level": 14,
+  "icon": "troops_archer.png",
+  "info": [
+   "Hitpoints:",
+   "76",
+   "Range:",
+   "3.5 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "Damage type:",
+   "Single Target",
+   "Housing space:"
+  ]
+ },
+ "troops/Balloon": {
+  "kind": "troops",
+  "name": "Balloon",
+  "level": 13,
+  "icon": "troops_balloon.png",
+  "info": [
+   "Hitpoints:",
+   "1360",
+   "Damage on defeat:",
+   "425",
+   "Targets:",
+   "Damage per second:",
+   "326",
+   "Damage type:",
+   "ARea SpIaSH",
+   "Favorite target:"
+  ]
+ },
+ "troops/Goblin": {
+  "kind": "troops",
+  "name": "Goblin",
+  "level": 10,
+  "icon": "troops_goblin.png",
+  "info": [
+   "Hitpoints:",
+   "166",
+   "Range:",
+   "0.4 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "82",
+   "Damage type:",
+   "Single Target",
+   "Favorite target:"
+  ]
+ },
+ "troops/Wall Breaker": {
+  "kind": "troops",
+  "name": "Wall Breaker",
+  "level": 14,
+  "icon": "troops_wall_breaker.png",
+  "info": [
+   "Hitpoints:",
+   "170",
+   "Damage on defeat:",
+   "78",
+   "Damage Gype:",
+   "Damage:",
+   "126",
+   "Range:",
+   "O.5 Tiles",
+   "Targets:"
+  ]
+ },
+ "troops/Wizard": {
+  "kind": "troops",
+  "name": "Wizard",
+  "level": 14,
+  "icon": "troops_wizard.png",
+  "info": [
+   "Hitpoints:",
+   "330",
+   "Range:",
+   "3 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "310",
+   "Damage type:",
+   "ARea SplasH",
+   "Housing space:"
+  ]
+ },
+ "troops/P.E.K.K.A": {
+  "kind": "troops",
+  "name": "P.E.K.K.A",
+  "level": 13,
+  "icon": "troops_p_e_k_k_a.png",
+  "info": [
+   "Hitpoints:",
+   "8 800",
+   "Range:",
+   "0.8 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "1 O15",
+   "Damage type:",
+   "Single Target",
+   "Housing space:"
+  ]
+ },
+ "troops/Yeti": {
+  "kind": "troops",
+  "name": "Yeti",
+  "level": 8,
+  "icon": "troops_yeti.png",
+  "info": [
+   "Hitpoints:",
+   "4 650",
+   "Spawned units:",
+   "14",
+   "Damage type:",
+   "Damage per second:",
+   "380",
+   "Range:",
+   "0.8 Tiles",
+   "Targets:"
+  ]
+ },
+ "troops/Dragon Rider": {
+  "kind": "troops",
+  "name": "Dragon Rider",
+  "level": 6,
+  "icon": "troops_dragon_rider.png",
+  "info": [
+   "Hitpoints:",
+   "5 900",
+   "Damage on defeat:",
+   "1200",
+   "Damage type:",
+   "Damage per second:",
+   "490",
+   "Range:",
+   "2.5 Tiles",
+   "Targets:"
+  ]
+ },
+ "troops/Thrower": {
+  "kind": "troops",
+  "name": "Thrower",
+  "level": 5,
+  "icon": "troops_thrower.png",
+  "info": [
+   "Hitpoints:",
+   "2 800",
+   "Range:",
+   "6 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "240",
+   "Damage type:",
+   "Single Target",
+   "Housing space:"
+  ]
+ },
+ "troops/Minion": {
+  "kind": "troops",
+  "name": "Minion",
+  "level": 14,
+  "icon": "troops_minion.png",
+  "info": [
+   "Hitpoints:",
+   "140",
+   "Range:",
+   "1.3 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "92",
+   "Damage type:",
+   "Single TaRget",
+   "Housing space:"
+  ]
+ },
+ "troops/Hog Rider": {
+  "kind": "troops",
+  "name": "Hog Rider",
+  "level": 15,
+  "icon": "troops_hog_rider.png",
+  "info": [
+   "Hitpoints:",
+   "1950",
+   "Range:",
+   "0.6 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "250",
+   "Damage type:",
+   "Single Target",
+   "Favorite target:"
+  ]
+ },
+ "troops/Ice Golem": {
+  "kind": "troops",
+  "name": "Ice Golem",
+  "level": 9,
+  "icon": "troops_ice_golem.png",
+  "info": [
+   "Hitpoints:",
+   "4 350",
+   "Freeze seconds on defeat:",
+   "Damage type:",
+   "Damage per second:",
+   "S6",
+   "Range:",
+   "1 Tiles",
+   "Targets:"
+  ]
+ },
+ "troops/Headhunter": {
+  "kind": "troops",
+  "name": "Headhunter",
+  "level": 4,
+  "icon": "troops_headhunter.png",
+  "info": [
+   "Hitpoints:",
+   "500",
+   "Max damage per second:",
+   "300",
+   "Speed decrease %:",
+   "Range:",
+   "Damage per second:",
+   "135",
+   "Attack rate decrease %:",
+   "68"
+  ]
+ },
+ "troops/Apprentice Warden": {
+  "kind": "troops",
+  "name": "Apprentice Warden",
+  "level": 4,
+  "icon": "troops_apprentice_warden.png",
+  "info": [
+   "Hitpoints:",
+   "1950",
+   "Aura HP increase %:",
+   "26",
+   "Damage type:",
+   "Damage per second:",
+   "215",
+   "Range:",
+   "S Tiles",
+   "Targets:"
+  ]
+ },
+ "troops/Furnace": {
+  "kind": "troops",
+  "name": "Furnace",
+  "level": 4,
+  "icon": "troops_furnace.png",
+  "info": [
+   "Hitpoints:",
+   "1800",
+   "Firemite count:",
+   "22",
+   "Housing space:",
+   "Lifespan seconds:",
+   "Firemite Level:"
+  ]
+ },
+ "troops/Lava Hound": {
+  "kind": "troops",
+  "name": "Lava Hound",
+  "level": 8,
+  "icon": "troops_lava_hound.png",
+  "info": [
+   "Hitpoints:",
+   "9 500",
+   "Damage on defeat:",
+   "450",
+   "Damage Cype:",
+   "Damage per second:",
+   "24",
+   "Spawned units:",
+   "22",
+   "Targets:"
+  ]
+ },
+ "troops/Bowler": {
+  "kind": "troops",
+  "name": "Bowler",
+  "level": 10,
+  "icon": "troops_bowler.png",
+  "info": [
+   "Hitpoints:",
+   "860",
+   "Range:",
+   "3 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "150",
+   "Damage type:",
+   "ARea SplasH",
+   "Housing space:"
+  ]
+ },
+ "troops/Golem": {
+  "kind": "troops",
+  "name": "Golem",
+  "level": 12,
+  "icon": "troops_golem.png",
+  "info": [
+   "Hitpoints:",
+   "8 800",
+   "Damage on defeat:",
+   "900",
+   "Range:",
+   "Damage per second:",
+   "90",
+   "Spawned units:",
+   "Damage type:"
+  ]
+ },
+ "troops/Witch": {
+  "kind": "troops",
+  "name": "Witch",
+  "level": 7,
+  "icon": "troops_witch.png",
+  "info": [
+   "Hitpoints:",
+   "560",
+   "Max summoned units:",
+   "15",
+   "Range:",
+   "Damage per second:",
+   "220",
+   "Skeleton Level:",
+   "Damage type:"
+  ]
+ },
+ "troops/Healer": {
+  "kind": "troops",
+  "name": "Healer",
+  "level": 12,
+  "icon": "troops_healer.png",
+  "info": [
+   "Hitpoints:",
+   "2 100 + 100",
+   "Hero Heal:",
+   "88",
+   "Heal Cype:",
+   "Heal:",
+   "82 02",
+   "Range:",
+   "3.5 Tiles",
+   "Targets:"
+  ]
+ },
+ "troops/Barch Squad": {
+  "kind": "troops",
+  "name": "Barch Squad",
+  "level": 1,
+  "icon": "troops_barch_squad.png",
+  "info": [
+   "Squad Stats",
+   "Housing space:",
+   "15",
+   "Archer count:",
+   "15",
+   "Troop Stats",
+   "Barbarian count:",
+   "15",
+   "Ability level:"
+  ]
+ },
+ "troops/Balloon Squad": {
+  "kind": "troops",
+  "name": "Balloon Squad",
+  "level": 1,
+  "icon": "troops_balloon_squad.png",
+  "info": [
+   "Squad Stats",
+   "Housing space:",
+   "16",
+   "Ability level:",
+   "O",
+   "Troop Stats",
+   "Balloon count:"
+  ]
+ },
+ "troops/Barbarian": {
+  "kind": "troops",
+  "name": "Barbarian",
+  "level": 13,
+  "icon": "troops_barbarian.png",
+  "info": [
+   "Hitpoints:",
+   "310",
+   "Range:",
+   "0.4 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "SI",
+   "Damage type:",
+   "Single Target",
+   "Housing space:"
+  ]
+ },
+ "troops/Giant": {
+  "kind": "troops",
+  "name": "Giant",
+  "level": 14,
+  "icon": "troops_giant.png",
+  "info": [
+   "Hitpoints:",
+   "\u0417 000",
+   "Range:",
+   "1 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "14",
+   "Damage type:",
+   "Single Target",
+   "Favorite target:"
+  ]
+ },
+ "troops/Dragon": {
+  "kind": "troops",
+  "name": "Dragon",
+  "level": 13,
+  "icon": "troops_dragon.png",
+  "info": [
+   "Hitpoints:",
+   "6 000",
+   "Range:",
+   "1.5 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "430",
+   "Damage type:",
+   "ARea SplasH",
+   "Housing space:"
+  ]
+ },
+ "troops/Baby Dragon": {
+  "kind": "troops",
+  "name": "Baby Dragon",
+  "level": 12,
+  "icon": "troops_baby_dragon.png",
+  "info": [
+   "Hitpoints:",
+   "2 350",
+   "Range:",
+   "1.3 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "185",
+   "Damage type:",
+   "ARea SplasH",
+   "Housing space:"
+  ]
+ },
+ "troops/Miner": {
+  "kind": "troops",
+  "name": "Miner",
+  "level": 12,
+  "icon": "troops_miner.png",
+  "info": [
+   "Hitpoints:",
+   "2 150",
+   "Range:",
+   "0.6 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "195",
+   "Damage type:",
+   "Single Target",
+   "Housing space:"
+  ]
+ },
+ "troops/Electro Dragon": {
+  "kind": "troops",
+  "name": "Electro Dragon",
+  "level": 10,
+  "icon": "troops_electro_dragon.png",
+  "info": [
+   "Hitpoints:",
+   "8 000",
+   "Damage on defeat:",
+   "930",
+   "Damage type:",
+   "Damage per second:",
+   "Range:",
+   "1.5 Tiles",
+   "Targets:"
+  ]
+ },
+ "troops/Root Rider": {
+  "kind": "troops",
+  "name": "Root Rider",
+  "level": 4,
+  "icon": "troops_root_rider.png",
+  "info": [
+   "Hitpoints:",
+   "6 700",
+   "Range:",
+   "1 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "125",
+   "Damage type:",
+   "Single Target",
+   "Favorite target:"
+  ]
+ },
+ "troops/Meteor Golem": {
+  "kind": "troops",
+  "name": "Meteor Golem",
+  "level": 3,
+  "icon": "troops_meteor_golem.png",
+  "info": [
+   "Hitpoints:",
+   "18 500",
+   "Range:",
+   "S Tiles",
+   "Targets:",
+   "Damage:",
+   "580",
+   "Damage type:",
+   "ARea SplasH",
+   "Housing space:"
+  ]
+ },
+ "troops/Valkyrie": {
+  "kind": "troops",
+  "name": "Valkyrie",
+  "level": 12,
+  "icon": "troops_valkyrie.png",
+  "info": [
+   "Hitpoints:",
+   "2 900",
+   "Range:",
+   "O.5 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "255",
+   "Damage type:",
+   "ARea SplasH",
+   "Housing space:"
+  ]
+ },
+ "troops/Druid": {
+  "kind": "troops",
+  "name": "Druid",
+  "level": 2,
+  "icon": "troops_druid.png",
+  "info": [
+   "Hitpoints:",
+   "1400",
+   "Hero Heal:",
+   "89",
+   "Heal Cype:",
+   "Heal:",
+   "85",
+   "Range:",
+   "S Tiles",
+   "Targets:"
+  ]
+ },
+ "troops/Ruin Witch": {
+  "kind": "troops",
+  "name": "Ruin Witch",
+  "level": 2,
+  "icon": "troops_ruin_witch.png",
+  "info": [
+   "Hitpoints:",
+   "2 550",
+   "Total summoned units:",
+   "10",
+   "Targets:",
+   "Ruin Knight Level:",
+   "Range:",
+   "0.8 Tiles",
+   "Housing space:"
+  ]
+ },
+ "troops/Super Barbarian": {
+  "kind": "troops",
+  "name": "Super Barbarian",
+  "level": 13,
+  "icon": "troops_super_barbarian.png",
+  "info": [
+   "Hitpoints:",
+   "1450",
+   "Range:",
+   "0.6 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "270",
+   "Damage type:",
+   "Single Target",
+   "Housing space:"
+  ]
+ },
+ "troops/Super Bowler": {
+  "kind": "troops",
+  "name": "Super Bowler",
+  "level": 10,
+  "icon": "troops_super_bowler.png",
+  "info": [
+   "Hitpoints:",
+   "3 700",
+   "Range:",
+   "3 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "\u041710",
+   "Damage type:",
+   "ARea SplasH",
+   "Housing space:"
+  ]
+ },
+ "siege/Wall Wrecker": {
+  "kind": "siege",
+  "name": "Wall Wrecker",
+  "level": 6,
+  "icon": "siege_wall_wrecker.png",
+  "info": [
+   "Hitpoints:",
+   "10 000",
+   "Range:",
+   "1.5 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "670",
+   "Damage type:",
+   "ARea SpIaSH",
+   "Favorite target:"
+  ]
+ },
+ "siege/Battle Blimp": {
+  "kind": "siege",
+  "name": "Battle Blimp",
+  "level": 6,
+  "icon": "siege_battle_blimp.png",
+  "info": [
+   "Hitpoints:",
+   "5 500",
+   "Damage on defeat:",
+   "1200",
+   "Damage Gype:",
+   "Damage:",
+   "450",
+   "Range:",
+   "O.5 Tiles",
+   "Targets:"
+  ]
+ },
+ "siege/Stone Slammer": {
+  "kind": "siege",
+  "name": "Stone Slammer",
+  "level": 6,
+  "icon": "siege_stone_slammer.png",
+  "info": [
+   "Hitpoints:",
+   "7 200",
+   "Damage on defeat:",
+   "500",
+   "Targets:",
+   "Damage per second:",
+   "820",
+   "Damage type:",
+   "ARea SpIaSH",
+   "Favorite target:"
+  ]
+ },
+ "siege/Siege Barracks": {
+  "kind": "siege",
+  "name": "Siege Barracks",
+  "level": 6,
+  "icon": "siege_siege_barracks.png",
+  "info": [
+   "Hitpoints:",
+   "5 100",
+   "P.E.K.K.A count:",
+   "Housing space:",
+   "Lifespan seconds:",
+   "30",
+   "Wizard count:",
+   "12"
+  ]
+ },
+ "siege/Log Launcher": {
+  "kind": "siege",
+  "name": "Log Launcher",
+  "level": 6,
+  "icon": "siege_log_launcher.png",
+  "info": [
+   "Hitpoints:",
+   "5 800",
+   "Lifespan seconds:",
+   "37",
+   "Damage Gype:",
+   "Damage per second:",
+   "230",
+   "Range:",
+   "1 Tiles",
+   "Targets:"
+  ]
+ },
+ "siege/Flame Flinger": {
+  "kind": "siege",
+  "name": "Flame Flinger",
+  "level": 5,
+  "icon": "siege_flame_flinger.png",
+  "info": [
+   "Hitpoints:",
+   "2 100",
+   "Max damage per second:",
+   "130",
+   "Range:",
+   "Damage per second:",
+   "183",
+   "Lifespan seconds:",
+   "123",
+   "Damage type:"
+  ]
+ },
+ "siege/Battle Drill": {
+  "kind": "siege",
+  "name": "Battle Drill",
+  "level": 6,
+  "icon": "siege_battle_drill.png",
+  "info": [
+   "Hitpoints:",
+   "6 900",
+   "Range:",
+   "1 Tiles",
+   "Targets:",
+   "Damage per second:",
+   "640",
+   "Damage type:",
+   "Single Target",
+   "Favorite target:"
+  ]
+ },
+ "siege/Troop Launcher": {
+  "kind": "siege",
+  "name": "Troop Launcher",
+  "level": 4,
+  "icon": "siege_troop_launcher.png",
+  "info": [
+   "Hitpoints:",
+   "2 600",
+   "Attack count:",
+   "Barbarian count:",
+   "Lifespan seconds:",
+   "104",
+   "Giant count:",
+   "Archer count:"
+  ]
+ },
+ "siege/Sky Wagon": {
+  "kind": "siege",
+  "name": "Sky Wagon",
+  "level": 4,
+  "icon": "siege_sky_wagon.png",
+  "info": [
+   "Hitpoints:",
+   "4 200",
+   "Minion count:",
+   "Baby Dragon count:",
+   "Attack count:",
+   "Balloon count:",
+   "Summoned units level:"
+  ]
+ }
+}

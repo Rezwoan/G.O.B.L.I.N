@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>GOBLIN</title>
+<style>
+:root{--bg:#0f1115;--side:#15181e;--card:#1b1f27;--field:#12151b;--line:#272c36;--tx:#e8eaed;--dim:#8892a2;--ok:#4cc38a;--bad:#e5645b;--acc:#7cc24a;--acc-d:#243018}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none}input,textarea,pre{-webkit-user-select:text;user-select:text}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:13px/1.45 -apple-system,"SF Pro Text",system-ui,sans-serif;overflow:hidden}
+#app{display:grid;grid-template-columns:208px 1fr;grid-template-rows:1fr 30px;height:100%}
+aside{grid-row:1/3;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 10px}
+.logo{font-weight:800;font-size:18px;letter-spacing:.14em;color:var(--acc);padding:2px 10px 18px}.logo small{display:block;font-size:10px;letter-spacing:.1em;color:var(--dim);font-weight:500}
+nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:3px;border-radius:8px;color:var(--dim);cursor:pointer;font-weight:500;transition:.12s}
+nav a:hover{background:#1c2128;color:var(--tx)}nav a.on{background:var(--acc-d);color:var(--acc)}nav i{font-style:normal;width:16px;text-align:center}
+.side-foot{margin-top:auto;font-size:11px;color:var(--dim);padding:8px 10px}
+main{overflow:auto;padding:20px 24px}.page{display:none;max-width:960px}.page.on{display:block}
+h2{margin:0 0 4px;font-size:19px}.sub{color:var(--dim);margin:0 0 16px;font-size:12px}h3{margin:0 0 10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin-bottom:14px}
+label.f{display:block;color:var(--dim);font-size:11px;margin:12px 0 5px}.hint{color:var(--dim);font-size:12px;margin-top:6px}
+input[type=text],textarea{width:100%;background:var(--field);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;outline:none;transition:.12s}
+input[type=text]:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px #7cc24a22}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+button{background:var(--acc);color:#0b1405;border:0;border-radius:8px;padding:8px 15px;font:700 13px inherit;cursor:pointer;transition:.12s}button:hover{filter:brightness(1.1)}
+button.g{background:#272d37;color:var(--tx);font-weight:600}button.r{background:var(--bad);color:#fff}button:disabled{opacity:.35;cursor:default;filter:none}
+.big{padding:11px 26px;font-size:15px}.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chips button{font-size:12px;padding:6px 11px;font-weight:600}
+/* custom dropdown */
+.sel{position:relative}.sel-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;transition:.12s}
+.sel-btn:hover{border-color:#3a414e}.sel.open .sel-btn{border-color:var(--acc);box-shadow:0 0 0 3px #7cc24a22}.sel-btn svg{flex:none;transition:.15s;color:var(--dim)}.sel.open .sel-btn svg{transform:rotate(180deg)}
+.sel-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#1f242d;border:1px solid #333a47;border-radius:10px;padding:5px;box-shadow:0 14px 34px #000a;display:none;max-height:260px;overflow:auto}
+.sel.open .sel-list{display:block}.sel-opt{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:7px;cursor:pointer}.sel-opt:hover{background:#2a313c}
+.sel-opt.on{color:var(--acc);background:var(--acc-d)}.sel-opt.on::after{content:"✓";font-weight:700}
+/* toggle rows */
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.row:first-of-type{padding-top:2px}
+.row b{font-weight:600;display:block}.row small{color:var(--dim);font-size:12px}.row .w{width:200px;flex:none}
+.sw{position:relative;width:42px;height:24px;flex:none;cursor:pointer}.sw input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.sw span{position:absolute;inset:0;background:#343b47;border-radius:99px;transition:.18s}.sw span::after{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.18s;box-shadow:0 1px 3px #0006}
+.sw input:checked+span{background:var(--acc)}.sw input:checked+span::after{transform:translateX(18px)}
+/* range */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;background:#343b47;outline:none;margin:10px 0 4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--acc);border:3px solid #15181e;cursor:pointer;box-shadow:0 0 0 1px var(--acc)}
+.tile{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 13px}.tile span{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}.tile b{font-size:21px;font-weight:700}.tile small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+#shot{width:100%;border-radius:9px;border:1px solid var(--line);background:#000;aspect-ratio:16/9;display:block}
+pre{margin:0;height:calc(100vh - 200px);overflow:auto;font:12px/1.5 ui-monospace,Menlo,monospace;color:#b8c0cc;white-space:pre-wrap;background:#0c0e11;border-radius:9px;padding:10px}
+.status{grid-column:2;border-top:1px solid var(--line);background:var(--side);display:flex;align-items:center;gap:14px;padding:0 16px;font-size:12px;color:var(--dim);overflow:hidden;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#555;flex:none}.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--dim);font-weight:500}
+svg text{fill:#8a93a2;font-size:10px}#saved{margin-left:auto;font-size:11px;color:var(--ok);opacity:0;transition:.3s}#saved.on{opacity:1}
+</style></head><body>
+<div id="app">
+<aside><div class="logo">GOBLIN<small>Clash of Clans bot</small></div>
+<nav id="nav"><a data-p="general" class="on"><i>▶</i>General</a><a data-p="attack"><i>⚔</i>Attack Army</a><a data-p="loot"><i>◈</i>Loot &amp; Storage</a><a data-p="clan"><i>⚑</i>Clan &amp; Village</a><a data-p="upgrades"><i>⚒</i>Upgrades</a><a data-p="runtime"><i>⏱</i>Bot Runtime</a><a data-p="stats"><i>▤</i>Statistics</a><a data-p="log"><i>☰</i>Log</a></nav>
+<div class="side-foot">Never spends gems.<br>Builder Base is out of scope.</div></aside>
+<main>
+
+<section class="page on" id="p-general"><h2>General</h2><p class="sub">Settings save automatically and apply from the next attack.</p>
+ <div class="card"><h3>Bot runtime</h3>
+  <div class="btns" style="margin-top:0"><button class="big" id="start" onclick="start()">▶ Start</button><button class="g big" id="stopa" onclick="post('/api/stop_after')">Stop after this attack</button><button class="r big" id="stopn" onclick="if(confirm('Stop now? The game may be left in the middle of a battle (the next start recovers).'))post('/api/stop_now')">Stop now</button></div>
+  <div class="g2"><div><label class="f">What to do</label><div class="sel" data-k="goal" data-opts='[["walls","Max all walls — attack, upgrade, repeat"],["fill","Fill the chosen storages"],["upgrade","Upgrade one specific thing"]]'></div></div>
+   <div id="unamebox"><label class="f">Upgrade name</label><input type="text" data-k="upgrade_name" placeholder="e.g. Air Defense"></div></div>
+  <div class="row" id="thenbox" style="border:0;padding-bottom:0"><div><b>Then max all walls</b><small>After the upgrade/fill goal is done, carry on with the walls.</small></div><label class="sw"><input type="checkbox" data-k="then_walls"><span></span></label></div>
+ </div>
+ <div class="card"><h3>Now</h3><div id="note" class="hint" style="margin:0 0 10px;color:#f0b840;display:none"></div>
+  <div class="g3"><div class="tile"><span>Gold</span><b id="r_gold">–</b></div><div class="tile"><span>Elixir</span><b id="r_elixir">–</b></div><div class="tile"><span>Dark elixir</span><b id="r_dark">–</b></div></div>
+  <div class="g4" style="margin-top:12px"><div class="tile"><span>Attacks</span><b id="s_att">0</b></div><div class="tile"><span>Gold gained</span><b id="s_g">0</b><small id="s_gh"></small></div><div class="tile"><span>Elixir gained</span><b id="s_e">0</b><small id="s_eh"></small></div><div class="tile"><span>Dark gained</span><b id="s_d">0</b><small id="s_dh"></small></div></div>
+ </div>
+ <div class="card"><h3>Live view · 30 fps</h3><div id="emuoff" class="hint" style="display:none;margin:0">BlueStacks is not running. Press Start and the bot opens it and the game by itself.</div><img id="shot" alt=""></div>
+</section>
+
+<section class="page" id="p-attack"><h2>Attack Army</h2><p class="sub">The army, which bases to attack, and what the bot does in battle.</p>
+ <div class="card"><h3>Army — edits the current army, never Saved Recipes</h3>
+  <label class="f">Strategy</label><div class="sel" id="strat" data-opts='[["","Custom (type below)"],["troops: electro dragon x11, minion x11; spells: rage x5, freeze x1","Electro Dragon + Minion (loot)"],["troops: dragon x14, minion x36; spells: rage x5, freeze x1","Dragon + Minion"]]'></div>
+  <label class="f">Army command</label><textarea id="army" rows="3">troops: electro dragon x11, minion x11; spells: rage x5, freeze x1</textarea>
+  <div class="hint">Blocks: <b>troops</b>, <b>spells</b>, <b>siege</b>. A block you leave out stays as it is; one you list is cleared and rebuilt. Names are fuzzy (“e-drag”, “rage”, “slammer”).</div>
+  <div class="btns"><button id="armybtn" onclick="applyArmy()">Apply army</button></div><div class="hint" id="armynow"></div></div>
+ <div class="card"><h3>Which bases to attack</h3>
+  <div class="chips"><button class="g" onclick="preset('gold')">Gold + Elixir</button><button class="g" onclick="preset('dark')">Dark Elixir focus</button><button class="g" onclick="preset('any')">Any base</button></div>
+  <div class="g3"><div><label class="f">Min gold</label><input type="text" data-k="min_gold"></div><div><label class="f">Min elixir</label><input type="text" data-k="min_elixir"></div><div><label class="f">Min dark elixir</label><input type="text" data-k="min_dark"></div></div>
+  <div class="g2"><div><label class="f">Min gold + elixir</label><input type="text" data-k="min_total"></div><div><label class="f">Max “Next” per search (1,800 gold each)</label><input type="text" data-k="max_next"></div></div>
+  <div class="hint">Rare targets (e.g. 15k+ dark) need a higher “Next” limit.</div></div>
+ <div class="card"><h3>In battle</h3>
+  <div class="row"><div><b>4x battle speed</b><small>Taps the speed button once when it shows 1x.</small></div><label class="sw"><input type="checkbox" data-k="speed4x"><span></span></label></div>
+  <div class="row"><div><b>Hero abilities</b><small>Taps the hero cards again to trigger abilities.</small></div><label class="sw"><input type="checkbox" data-k="hero_abilities"><span></span></label></div>
+  <div class="row"><div><b>Ability delay (seconds)</b><small>Wait after deploying before the abilities.</small></div><input class="w" type="text" data-k="hero_delay"></div>
+  <div class="row"><div><b>Cast spells</b><small>Rage along the path, Freeze in the middle.</small></div><label class="sw"><input type="checkbox" data-k="use_spells"><span></span></label></div>
+  <div class="row"><div><b>Deploy siege machine</b><small>The machine on top of the siege slot.</small></div><label class="sw"><input type="checkbox" data-k="use_siege"><span></span></label></div>
+  <div class="row"><div><b>Mid-battle reward banner</b><small>Which free card to pick first.</small></div><div class="sel w" data-k="reward_first" data-opts='[["dark","Dark Elixir"],["elixir","Elixir"],["gold","Gold"],["none","Don’t pick"]]'></div></div>
+ </div>
+</section>
+
+<section class="page" id="p-loot"><h2>Loot &amp; Storage</h2><p class="sub">Which storages you want filled, and when the bot spends.</p>
+ <div class="card"><h3>Storages that count</h3>
+  <div class="row"><div><b>Gold</b><small>Counts toward “storage is full”.</small></div><label class="sw"><input type="checkbox" data-k="storage_gold"><span></span></label></div>
+  <div class="row"><div><b>Elixir</b><small>Counts toward “storage is full”.</small></div><label class="sw"><input type="checkbox" data-k="storage_elixir"><span></span></label></div>
+  <div class="row"><div><b>Dark elixir</b><small>Counts toward “storage is full”.</small></div><label class="sw"><input type="checkbox" data-k="storage_dark"><span></span></label></div>
+  <div class="row"><div><b>Full means</b><small>Any one of the ticked storages, or all of them.</small></div><div class="sel w" data-k="storage_rule" data-opts='[["any","Any ticked storage"],["all","All ticked storages"]]'></div></div>
+ </div>
+ <div class="card"><h3>When to spend</h3>
+  <label class="f">Spend once a ticked storage reaches <b id="spend_v">85</b>% of its size</label><input type="range" min="10" max="100" step="5" data-k="spend_at" oninput="$('spend_v').textContent=this.value">
+  <div class="hint">The storage size is estimated as the most you have ever held. “Fill the chosen storages” stops when the ticked storages stop growing.</div>
+  <label class="f">Gold to always keep (never spent on walls or upgrades)</label><input type="text" data-k="min_reserve"></div>
+</section>
+
+<section class="page" id="p-clan"><h2>Clan &amp; Village</h2><p class="sub">Things done between attacks.</p>
+ <div class="card">
+  <div class="row"><div><b>Request Clan Castle troops</b><small>After each attack, send the default troop request (skipped while it is on cooldown; never uses gems).</small></div><label class="sw"><input type="checkbox" data-k="request_cc"><span></span></label></div>
+  <div class="row"><div><b>Collect from collectors</b><small>Before each attack, tap the gold / elixir / dark bubbles in the village.</small></div><label class="sw"><input type="checkbox" data-k="collect"><span></span></label></div>
+ </div>
+</section>
+
+<section class="page" id="p-upgrades"><h2>Upgrades</h2><p class="sub">Pick the goal on the General page.</p>
+ <div class="card"><h3>Walls</h3><div class="hint" style="margin:0 0 10px">“Max all walls”: attack until the ticked storages reach the spend level, then upgrade as many walls as can be paid for (cheapest level first, gold or elixir, whichever pays more walls), and repeat until no wall is left. Walls need no builder.</div>
+  <div class="g3"><div class="tile"><span>Walls upgraded (all time)</span><b id="w_n">0</b></div><div class="tile"><span>Spent on walls</span><b id="w_s">0</b></div><div class="tile"><span>Goal now</span><b id="w_g" style="font-size:15px">–</b></div></div>
+  <label class="f">Upgrade walls up to level</label><input type="text" data-k="wall_max_level" style="max-width:120px">
+  <label class="f">Still to do (read at the last wall check)</label><div id="w_left" class="hint" style="margin:0">–</div></div>
+ <div class="card"><h3>One specific upgrade</h3><div class="hint" style="margin:0">Choose “Upgrade one specific thing” on the General page and type its name. The bot attacks until the cost is covered and a builder is free, starts it, then continues with the walls if “Then max all walls” is on.</div></div>
+</section>
+
+<section class="page" id="p-runtime"><h2>Bot Runtime</h2><p class="sub">Limits, pauses and safety.</p>
+ <div class="card"><h3>Limits</h3>
+  <div class="g3"><div><label class="f">Stop after attacks</label><input type="text" data-k="max_attacks"></div><div><label class="f">Stop after hours (0 = no limit)</label><input type="text" data-k="max_hours"></div><div><label class="f">Stop after failures in a row</label><input type="text" data-k="max_fails"></div></div></div>
+ <div class="card"><h3>Human-like pauses</h3>
+  <div class="g2"><div><label class="f">Take a break after every N attacks (0 = never)</label><input type="text" data-k="break_every"></div><div><label class="f">Break length (minutes)</label><input type="text" data-k="break_minutes"></div></div>
+  <div class="g2"><div><label class="f">Only run from (HH:MM)</label><input type="text" data-k="active_from" placeholder="empty = always"></div><div><label class="f">until (HH:MM)</label><input type="text" data-k="active_to" placeholder="empty = always"></div></div>
+  <div class="hint">Outside the window the bot waits and starts again by itself. Windows that cross midnight work (22:00 → 06:00).</div></div>
+</section>
+
+<section class="page" id="p-stats"><h2>Statistics</h2><p class="sub">From every attack the bot has logged.</p>
+ <div class="g4"><div class="tile"><span>Attacks</span><b id="t_att">0</b><small id="t_ok"></small></div><div class="tile"><span>Gold looted</span><b id="t_g">0</b></div><div class="tile"><span>Elixir looted</span><b id="t_e">0</b></div><div class="tile"><span>Dark looted</span><b id="t_d">0</b></div></div>
+ <div class="card" style="margin-top:14px"><h3>Gold + elixir gained per attack (last 40)</h3><svg id="chart" width="100%" height="130" viewBox="0 0 900 130" preserveAspectRatio="none"></svg></div>
+ <div class="card"><h3>Recent problems (the bot recovers from these by itself)</h3><div id="probs" class="hint" style="margin:0">none</div></div>
+ <div class="card"><h3>Recent attacks</h3><table><thead><tr><th>#</th><th>Result</th><th>Scout gold</th><th>Scout elixir</th><th>Scout dark</th><th>Gold +</th><th>Elixir +</th><th>Dark +</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<section class="page" id="p-log"><h2>Log</h2><div class="btns" style="margin:0 0 10px"><button class="g" onclick="navigator.clipboard.writeText($('log').textContent)">Copy</button><button class="g" onclick="logFrom=fullLog.length;$('log').textContent=''">Clear</button></div><pre id="log"></pre></section>
+</main>
+<div class="status"><span class="dot" id="dot"></span><span id="state">idle</span><span id="msg" style="overflow:hidden;text-overflow:ellipsis"></span><span id="saved">saved</span></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>n==null?'–':Number(n).toLocaleString('en-US'),short=n=>n==null?'–':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(0)+'k':String(n);
+let logFrom=0,fullLog='',settings={},saveT=null,loaded=false;
+/* ---- custom dropdowns */
+const CHEV='<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function mkSel(el){const opts=JSON.parse(el.dataset.opts);el.innerHTML=`<div class="sel-btn"><span class="lbl"></span>${CHEV}</div><div class="sel-list"></div>`;
+ const list=el.querySelector('.sel-list'),lbl=el.querySelector('.lbl');
+ list.innerHTML=opts.map(([v,t])=>`<div class="sel-opt" data-v="${v.replace(/"/g,'&quot;')}">${t}</div>`).join('');
+ Object.defineProperty(el,'value',{get(){return el.dataset.v||''},set(v){el.dataset.v=v;const o=opts.find(o=>o[0]===v)||opts[0];lbl.textContent=o[1];list.querySelectorAll('.sel-opt').forEach(x=>x.classList.toggle('on',x.dataset.v===o[0]))}});
+ el.value=opts[0][0];
+ el.querySelector('.sel-btn').onclick=e=>{e.stopPropagation();const o=el.classList.contains('open');closeSels();if(!o)el.classList.add('open')};
+ list.onclick=e=>{const o=e.target.closest('.sel-opt');if(!o)return;el.value=o.dataset.v;closeSels();el.dispatchEvent(new Event('change',{bubbles:true}))}}
+function closeSels(){document.querySelectorAll('.sel.open').forEach(x=>x.classList.remove('open'))}
+document.addEventListener('click',closeSels);document.querySelectorAll('.sel').forEach(mkSel);
+/* ---- settings binding */
+const fields=[...document.querySelectorAll('[data-k]')];
+const getV=el=>el.type==='checkbox'?el.checked:el.value;
+function setV(el,v){if(el.type==='checkbox')el.checked=!!v;else el.value=v}
+function applySettings(s){settings=s;fields.forEach(el=>{if(el.dataset.k in s)setV(el,s[el.dataset.k])});$('spend_v').textContent=s.spend_at;gateGoal()}
+function gateGoal(){const g=settings.goal;$('unamebox').style.visibility=g==='upgrade'?'visible':'hidden';$('thenbox').style.display=g==='walls'?'none':'flex'}
+function queueSave(){if(!loaded)return;clearTimeout(saveT);saveT=setTimeout(async()=>{const b={};fields.forEach(el=>b[el.dataset.k]=getV(el));
+ const r=await fetch('/api/settings',{method:'POST',body:JSON.stringify(b)});applySettings(await r.json());$('saved').classList.add('on');setTimeout(()=>$('saved').classList.remove('on'),1200)},350)}
+fields.forEach(el=>{el.addEventListener('change',()=>{if(el.dataset.k==='goal'){settings.goal=el.value;gateGoal()}queueSave()});if(el.type==='text')el.addEventListener('input',queueSave)});
+fetch('/api/settings').then(r=>r.json()).then(s=>{applySettings(s);loaded=true});
+function setKeys(o){for(const k in o){const el=fields.find(f=>f.dataset.k===k);if(el)setV(el,o[k])}queueSave()}
+function preset(p){setKeys({gold:{min_gold:0,min_elixir:0,min_dark:0,min_total:600000,max_next:3},dark:{min_gold:0,min_elixir:0,min_dark:15000,min_total:0,max_next:40},any:{min_gold:0,min_elixir:0,min_dark:0,min_total:0,max_next:0}}[p])}
+/* ---- pages */
+document.querySelectorAll('#nav a').forEach(a=>a.onclick=()=>{document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x===a));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+a.dataset.p));if(a.dataset.p==='stats')stats();syncStream()});
+async function post(u,b){const r=await fetch(u,{method:'POST',body:JSON.stringify(b||{})});const j=await r.json();if(j.ok===false)alert(j.why);refresh();return j}
+async function start(){if(!loaded)return;clearTimeout(saveT);const b={};fields.forEach(el=>b[el.dataset.k]=getV(el));await fetch('/api/settings',{method:'POST',body:JSON.stringify(b)});post('/api/start')}
+$('strat').addEventListener('change',()=>{if($('strat').value)$('army').value=$('strat').value});$('army').addEventListener('focus',()=>{$('strat').value=''});
+function applyArmy(){if(confirm('Change the army now? This edits your real army: the blocks you list are cleared and rebuilt.'))post('/api/army',{command:$('army').value})}
+async function refresh(){try{const s=await (await fetch('/api/status')).json(),st=s.status||{},run=s.running;
+ $('state').textContent=run?(s.stopping?'stopping after this attack':s.kind==='army'?'editing the army':'farming'):'idle';$('dot').className='dot'+(run?' on':'');
+ $('start').disabled=run;$('armybtn').disabled=run;$('stopa').disabled=!run||s.kind!=='farm';$('stopn').disabled=!run;
+ if(st.res)['gold','elixir','dark'].forEach(k=>$('r_'+k).textContent=fmt(st.res[k]));
+ emu=!!s.emulator;$('emuoff').style.display=emu?'none':'block';$('shot').style.display=emu?'':'none';
+ $('note').textContent=st.note||'';$('note').style.display=st.note?'block':'none';
+ const g=st.gained||{},ph=st.per_hour||{};$('s_att').textContent=st.attacks||0;
+ [['g','gold'],['e','elixir'],['d','dark']].forEach(([a,k])=>{$('s_'+a).textContent=short(g[k]||0);$('s_'+a+'h').textContent=ph[k]?short(ph[k])+' / hour':''});
+ $('w_g').textContent=(st.goals||[]).join(', ')||'–';
+ $('msg').textContent=st.msg||'';const a=s.army||{};$('armynow').textContent='Currently set: '+['troops','spells','siege'].map(k=>k+' = '+((a[k]||[]).join(', ')||'?')).join(' | ');
+ fullLog=s.log||'';const L=$('log'),atEnd=L.scrollTop+L.clientHeight>=L.scrollHeight-20;L.textContent=fullLog.slice(logFrom);if(atEnd)L.scrollTop=L.scrollHeight}catch(e){$('msg').textContent='panel server not reachable'}}
+async function stats(){const s=await (await fetch('/api/stats')).json();$('t_att').textContent=s.attacks;$('t_ok').textContent=s.ok+' successful';
+ ['g:gold','e:elixir','d:dark'].forEach(x=>{const[a,k]=x.split(':');$('t_'+a).textContent=short(s.totals[k])});$('w_n').textContent=s.walls_upgraded;
+ const wl=s.walls_left;$('w_left').innerHTML=!wl?'not checked yet':!wl.rows.length?'<b style="color:var(--ok)">all walls are maxed</b>':wl.rows.map(r=>`<b>${r.count}</b> walls → level ${r.level??'?'} · ${short(r.cost)} each · ${short(r.count*r.cost)} in total`).join('<br>')+`<br><b>${wl.rows.reduce((a,r)=>a+r.count,0)}</b> walls left · <b>${short(wl.rows.reduce((a,r)=>a+r.count*r.cost,0))}</b> still needed`;$('w_s').textContent=short(s.walls_spent);
+ $('probs').textContent='';(s.problems||[]).slice().reverse().forEach(p=>{const d=document.createElement('div');d.textContent=new Date(p.t*1000).toLocaleString()+' · '+p.why;$('probs').appendChild(d)});if(!(s.problems||[]).length)$('probs').textContent='none';
+ const last=s.last||[];$('rows').innerHTML=last.slice().reverse().map(r=>{const l=r.loot||{},d=r.delta||{};return`<tr><td>${r.i}</td><td style="color:${r.ok?'var(--ok)':'var(--bad)'}">${r.ok?'ok':(r.why||'failed')}</td><td>${short(l.gold)}</td><td>${short(l.elixir)}</td><td>${short(l.dark)}</td><td>${short(d.gold)}</td><td>${short(d.elixir)}</td><td>${short(d.dark)}</td></tr>`}).join('');
+ const v=last.map(r=>Math.max((r.delta||{}).gold||0,0)+Math.max((r.delta||{}).elixir||0,0)),m=Math.max(1,...v),w=900/Math.max(v.length,1);
+ $('chart').innerHTML=v.map((x,i)=>`<rect x="${i*w+2}" y="${120-110*x/m}" width="${w-4}" height="${110*x/m}" rx="2" fill="#7cc24a"/>`).join('')+`<text x="2" y="10">max ${short(m)}</text>`}
+let streaming=false;
+let emu=false;
+function wantStream(){return emu&&$('p-general').classList.contains('on')&&!document.hidden}
+function syncStream(){const w=wantStream();if(w&&!streaming){streaming=true;$('shot').src='/api/stream?'+Date.now()}else if(!w&&streaming){streaming=false;$('shot').removeAttribute('src')}}
+$('shot').onerror=()=>{streaming=false;$('shot').removeAttribute('src');setTimeout(syncStream,4000)};
+document.addEventListener('visibilitychange',syncStream);
+setInterval(refresh,2000);setInterval(syncStream,1000);setInterval(()=>{if($('p-stats').classList.contains('on'))stats()},6000);refresh();syncStream();
+</script></body></html>

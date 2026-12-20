@@ -1,0 +1,35 @@
+Test frames for tests/test_screens.py: JPEG q92 of real 1920x1080 captures (nav_NNNN in git-ignored captures/), top-left name/clan block (x<470,y<175) blacked out except battle_menu and army_review (panel covers it; their anchors live there). Expected state = filename prefix.
+Not included (names visible): chat, profile, donate_dialog, war_map.
+
+- `home__01.jpg`: captures/nav_0001
+- `home__02.jpg`: captures/nav_0043
+- `battle_menu__01.jpg`: captures/nav_0002
+- `battle_menu__02.jpg`: captures/nav_0004
+- `army_review__01.jpg`: captures/nav_0015
+- `army_review__02.jpg`: captures/nav_0017
+- `searching__01.jpg`: captures/nav_0020
+- `battle_scout__01.jpg`: captures/nav_0021
+- `battle__01.jpg`: captures/nav_0009
+- `end_battle_dialog__01.jpg`: captures/nav_0010
+- `battle_result__01.jpg`: captures/nav_0011
+- `build_menu__01.jpg`: captures/nav_0025
+- `builder_base_home__01.jpg`: captures/nav_0041
+- `bb_start_attack__01.jpg`: captures/nav_0040
+- `shop__01.jpg`: captures/nav_0044
+- `magic_snacks__01.jpg`: captures/nav_0046
+- `magic_items__01.jpg`: captures/nav_0048
+- `events__01.jpg`: captures/nav_0050
+- `home__03.jpg`: captures/nav_0058_collect_elixir_dark.png (everything just collected, no bubbles); masked with tools/mask.py. `army_attack__01.jpg`: nav_0019 (pre-attack army review).
+- second captures for single-capture states (masked with tools/mask.py): `battle__02` nav_0008, `battle_result__02` nav_0012, `battle_scout__02` nav_0022, `build_menu__02` nav_0026, `build_menu__03` nav_0027, `events__02` nav_0051.
+- `shop__02`, `magic_items__02`, `magic_snacks__02`: second captures taken live in fullscreen (view only), masked.
+- `building_selected__01`: nav_0064 (Town Hall selected after a stray tap), masked.
+- `season_calendar__01`: nav_0065.
+- `upgrade_dialog__01`: Spring Trap upgrade dialog (captures/bl_tapped.png).
+- `build_menu__04`, `build_menu__05`: the Build panel list (top and bottom pages), masked; used by tests/test_upgrade.py.
+- `battle_result_mp__01`, `battle_mp__01`, `battle_scout__02`, `rate_dialog__01`: a real multiplayer attack (2026-12-19); opponent name/clan blocks blacked out.
+- `snack_pack__01`, `snack_reveal__01`: Star Bonus Snack Pack reward screens (no names).
+- `army_edit__01`: Edit Army after tapping a troop card (minus badges + unit drawer); no names.
+- `star_bonus__01`: the 5-star Star Bonus popup (account block shows the player name: masked below if needed).
+- `snack_pack__02`: the 5-star pack mid-tap (pins change per tap, so the anchors are the static pancakes and bowl).
+- `battle_result_mp__02`: a second multiplayer result (extra button beside Return Home); its resource bar has the split-number case "9 715" + "445" used by tests/test_ocr.py.
+- `battle__02`: a battle late in the fight with the green speed button showing 1x (opponent name masked).

@@ -1,226 +1,102 @@
-![G.O.B.L.I.N Poster](https://raw.githubusercontent.com/Rezwoan/G.O.B.L.I.N/main/Gemini_Generated_Image_nt8ycpnt8ycpnt8y.png)
+# GOBLIN
 
-# G.O.B.L.I.N Toolkit
+A Clash of Clans bot that plays in an Android emulator over ADB, with a control panel in its own window. It farms multiplayer bases, fills
+your storages and upgrades walls while you are away. It never spends gems, never buys anything and never touches account settings.
 
-**Game Operation Bot: Loot, Interact & Navigate**
+> **Risk:** automating Clash of Clans is against Supercell's Terms of Service. Your account can be banned. Use it at your own risk.
 
-A Windows desktop overlay for automating Clash of Clans running through **Google Play Games on PC**.  
-No emulator, no ADB — pure screen capture + native Win32 input injection.
+## Set it up with Claude Code
+Install [Claude Code](https://claude.com/claude-code), then:
 
----
+```
+git clone https://github.com/Rezwoan/G.O.B.L.I.N.git
+cd G.O.B.L.I.N
+claude "/goblin-setup"
+```
 
-## Features
+Claude installs what is missing, runs the tests, checks your emulator and opens the panel. It asks before it installs anything or touches
+the game, and leaves pressing Start to you.
 
-| | |
+## Platforms
+| System | State |
 |---|---|
-| 🎯 **Visual detection** | OpenCV template matching — capture any button once, detect it forever |
-| 🖱 **Precise clicking** | Foreground (real cursor) or background (PostMessage) click modes |
-| ⚔ **Full attack cycle** | 15-point flow: detect home → zoom → match → attack → deploy → return |
-| 🪖 **Army deployment** | Troops, siege machine, heroes, and ability activation in order |
-| 🚨 **Alarm system** | Beep + mouse-move detection pauses the bot when something goes wrong |
-| 👁 **Stealth overlay** | Hidden from game screenshots via `WDA_EXCLUDEFROMCAPTURE` |
-| ⌨ **Global hotkey** | F9 (configurable) shows / hides the overlay without alt-tabbing |
-| 🎨 **Dark UI** | Solid, resizable tkinter window — no transparency issues |
+| macOS (Apple silicon), BlueStacks Air | Used daily on a real village: farming, army loading, wall upgrades |
+| Windows, BlueStacks 5 | Code written for it, **not yet run** |
+| Linux, Android emulator or Waydroid | Install and tests pass in a clean container; **never played**, and you must find an emulator that runs the game |
 
----
+Built and tested on one Town Hall 19 account. The game language must be **English**. The attack assumes four heroes.
 
-## Demo
+## Emulator
+The bot's templates and tap positions are cut for exactly one screen:
 
-The overlay floats on top of Clash of Clans and stays hidden from the game's own screenshot system.
+- **1920x1080**, **320 DPI**
+- **Android Debug Bridge** on (BlueStacks: Settings > Advanced)
+- Clash of Clans installed, signed in, game full screen
 
-**Configure tab** — add buttons via live Capture or fixed coordinates:
+macOS: BlueStacks Air. Windows: BlueStacks 5. Linux has no BlueStacks: use an Android Studio virtual device with Google Play, or Waydroid.
 
-![Configure tab](demo/Screenshot%202026-05-26%20202541.png)
-
-**Bot Flow: Attack** — the full automated attack cycle:
-
-![Attack flow](demo/Screenshot%202026-05-26%20202551.png)
-
-**Bot Flow: Upgrade** — automated resource-spending loop:
-
-![Upgrade flow](demo/Screenshot%202026-05-26%20202615.png)
-
----
-
-## How It Works
+## Manual setup
+Python 3.12+ and `adb` (Android platform-tools) on the PATH.
 
 ```
-toolkit.py
-│
-├── core/config.py     — All persistent state (settings, buttons, army, flow)
-├── core/screen.py     — mss screenshots + win32 click/hold/scroll
-├── core/vision.py     — OpenCV template matching + deploy-zone detection
-├── core/alarm.py      — Beep alarm with mouse-move silence detection
-│
-└── ui/
-    ├── app.py         — tk.Tk root, tabs, hotkey, log, settings panel
-    ├── configure_tab.py — Button capture, troop/hero/deploy setup
-    ├── flow_tab.py    — Step list editor + bot execution engine
-    └── theme.py       — Dark colour palette + ttk style definitions
+# macOS / Linux
+python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+
+# Windows (PowerShell)
+py -3 -m venv .venv; .venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-The bot reads the configured **flow.json** step list and executes each step in a background thread.  
-The UI stays responsive at all times; all state updates are dispatched back to the main thread via `root.after(0, fn)`.
-
----
-
-## Requirements
-
-- **Windows 10 / 11**
-- **Python 3.10+** (3.11 recommended)
-- **Google Play Games on PC** with Clash of Clans installed and running in a window
+On Windows, write `.venv\Scripts\python` wherever these commands say `python` (or activate the venv, if your PowerShell allows scripts).
 
 ```
-pip install -r requirements.txt
+python -m tools.doctor        # checks adb, emulator, screen, game, OCR, army; fix what it lists
+python -m tools.army "troops: electro dragon x11, minion x11; spells: rage x5, freeze x1; siege: stone slammer x1"
+python -m ui.app              # the control panel; press Start there
 ```
 
-```
-mss
-opencv-python
-pywin32
-pynput
-pillow
-```
+**Set your army once before the first Start.** The bot remembers it, and loads it again at the start of every run (it replaces whatever
+army is in the game). Use troops your village has, sized to your camps. On macOS, `python -m tools.make_app` builds `dist/GOBLIN.app`.
 
-> `tkinter` is included with Python on Windows — no extra install needed.
+If your emulator is somewhere else, set these before starting:
 
----
+| Variable | Meaning | Default |
+|---|---|---|
+| `GOBLIN_SERIAL` | adb device, see `adb devices` | `127.0.0.1:5555` |
+| `GOBLIN_ADB` | path to adb | the one on the PATH |
+| `GOBLIN_EMULATOR_CMD` | command that starts your emulator | BlueStacks on macOS and Windows |
 
-## Installation
+macOS/Linux: `export GOBLIN_SERIAL=emulator-5554`. Windows PowerShell: `$env:GOBLIN_SERIAL="127.0.0.1:5565"`.
 
-```bash
-git clone https://github.com/yourname/goblin.git
-cd goblin
-pip install -r requirements.txt
-python toolkit.py
-```
+## The window
+It runs at http://127.0.0.1:8765, on this computer only. Closing the window leaves a running farm running; open it again to see or stop it.
 
----
+| Page | What you set there |
+|---|---|
+| General | Goal (max walls / fill storages / one upgrade), Start, Stop after this attack, Stop now, live view |
+| Attack Army | The army as a typed command, which bases to attack (minimum loot) |
+| Loot & Storage | Which storages to fill, how full before spending, gold to keep back |
+| Clan & Village | Clan Castle request, collectors |
+| Upgrades | Wall level limit, what is left to do |
+| Bot Runtime | Attack/time limits, breaks, active hours, how many problems in a row before stopping |
+| Statistics, Log | Loot per attack, recent problems, the raw log |
 
-## Usage
+## Walls and builders
+A wall upgrade needs one free builder. With all builders busy the bot keeps looting, and once the storages are full it rests and checks
+again every 15 minutes. It never offers gems to free a builder. The game limits how many walls can reach the top level.
 
-### 1 — Pick the game window
+## When something goes wrong
+The bot waits, reconnects, restarts the game and tries again; it stops only after several problems in a row and says why in the status line.
+The screen at each problem is saved in `logs/problems/` (local only, it can show names). An unknown screen is never tapped.
 
-Click **Pick Window**, select **Clash of Clans**, click **Confirm**.  
-The toolbar shows the detected window size and position.
+**Do not tap the game while the bot runs**: your taps and its taps collide.
 
-### 2 — Configure buttons
+## Without the window
+`python -m tools.farm [--goal walls|fill|"upgrade:<name>"] [--attacks N] [--hours H]`. Settings are in `state/settings.json`.
 
-Go to the **Configure** tab. For each screen context (Home, Attack, Post-Attack, Upgrade):
+## Development
+The first version of this bot is on the `legacy` branch.
 
-| Method | When to use |
-|--------|-------------|
-| **Capture** | Drag a box around the button in a live screenshot — saves a template image |
-| **Set Coord** | Click anywhere on screen to save a fixed pixel position |
-| **Test** | Runs detection and previews the match result in an OpenCV window |
-
-Set up at minimum: `home.attack`, `attack.find_match`, `attack.attack_now`, `attack.next_base`, `post_attack.return_home`.
-
-### 3 — Set up troops
-
-In **Troops & Deploy**:
-
-1. **Add Troop** — capture or coord each troop button, set count and deploy-at positions
-2. **Siege Machine** — same as troops
-3. **Heroes** — add up to 4, capture each hero button
-4. **Deploy Positions** — click **Auto-detect** to scan the red border, or **＋ Manual** to click positions one by one
-
-### 4 — Review the bot flow
-
-Open **Bot Flow → Attack**. The default 12-step plan covers the full 15-point cycle:
-
-| # | Step | Action |
-|---|------|--------|
-| 1 | Confirm at home | DETECT `home.attack` |
-| 2 | Zoom out | ZOOM_OUT ×5 |
-| 3 | Click attack | CLICK `home.attack` |
-| 4 | Wait for matchmaking | DETECT `attack.find_match` |
-| 5 | Start search | CLICK `attack.find_match` |
-| 6 | Wait for base | DETECT `attack.attack_now` |
-| 7 | Commit to attack | CLICK `attack.attack_now` |
-| 8 | Wait for deploy screen | DETECT `attack.next_base` |
-| 9 | Deploy full army | DEPLOY (troops → siege → heroes → abilities) |
-| 10 | Wait for battle end | DETECT `post_attack.return_home` (10 min timeout) |
-| 11 | Return home | CLICK `post_attack.return_home` |
-| 12 | Confirm home | DETECT `home.attack` |
-
-Steps can be reordered, added, deleted, or have their parameters tuned directly in the UI.  
-Click **↺ Reset Flows** to restore the default plan at any time.
-
-### 5 — Run
-
-Click **▶ Run**. The overlay hides itself so clicks land on the game.  
-- **⏸ Pause** — suspends after the current step; overlay reappears
-- **■ Stop** — cancels the loop cleanly
-- **Alarm** — fires when a DETECT step times out; move the mouse to silence it, then click Resume
-
----
-
-## Bot Flow step types
-
-| Action | What it does | Key params |
-|--------|-------------|------------|
-| `DETECT` | Waits until a button appears on screen | `detect_timeout_ms`, `on_fail` |
-| `CLICK` | Clicks a configured button (image or coord) | `repeat` |
-| `HOLD` | Long-press a button | `hold_ms` |
-| `ZOOM_OUT` | Scrolls out at the game window centre | `repeat` (ticks) |
-| `DEPLOY` | Full army sequence in one step | configured in Troops & Deploy |
-| `SCROLL_SEARCH` | Scrolls until a button appears | `scroll_direction`, `max_scrolls`, `on_fail` |
-
-`on_fail` options: `ALARM_WAIT` (default) · `SKIP` · `STOP`
-
----
-
-## Settings
-
-Open the **▶ Settings** drawer at the bottom of the window:
-
-| Setting | Default | Description |
-|---------|---------|-------------|
-| Click delay | 150 ms | Pause injected between repeated clicks |
-| Match threshold | 0.80 | OpenCV confidence required for a template match (0–1) |
-| Click mode | foreground | `foreground` moves the real cursor; `background` uses PostMessage |
-| Toggle hotkey | `<f9>` | Global hotkey to show/hide the overlay |
-
----
-
-## Data files
-
-All state is saved automatically — no manual editing required.
-
-| File | Contents |
-|------|----------|
-| `config.json` | App settings (hotkey, threshold, window title…) |
-| `buttons.json` | Button slots organised by screen context |
-| `army.json` | Troop / hero / siege / deploy-position config |
-| `flow.json` | Bot plan: step lists + attacks-per-upgrade |
-| `templates/` | PNG template images captured in the Configure tab |
-
----
-
-## Keyboard shortcuts
-
-| Key | Action |
-|-----|--------|
-| F9 (default) | Toggle overlay visibility |
-| Esc | Cancel an active Capture or Set Coord operation |
-| Mouse move | Silence an active alarm and trigger a pause |
-
----
-
-## Tech stack
-
-| Library | Purpose |
-|---------|---------|
-| `tkinter` + `ttk` | UI (ships with Python — no install) |
-| `mss` | Fast multi-monitor screen capture |
-| `opencv-python` | Template matching, deploy-zone detection |
-| `pywin32` | Win32 API — window lookup, click injection, focus |
-| `pynput` | Global hotkeys, mouse listeners |
-| `Pillow` | Image capture overlay, template I/O |
-
----
-
-## License
-
-MIT — do whatever you want, just don't get banned.
+`python -m pytest -q` runs offline on saved frames. Apple Vision reads the numbers on macOS,
+[RapidOCR](https://github.com/RapidAI/RapidOCR) elsewhere. To test the second one on a Mac: `pip install rapidocr==3.10.1
+onnxruntime==1.32.0`, then `GOBLIN_OCR=rapid python -m pytest -q`. Layers: `device/`, `vision/`, `engine/`, `modules/`, `ui/`; plan and findings
+in `PLAN.md`. `device/scrcpy-server-v5.1` is the unmodified server from [scrcpy](https://github.com/Genymobile/scrcpy) (Apache-2.0).
